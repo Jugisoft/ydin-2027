@@ -49,6 +49,17 @@
    "vieras": "KPL"
   },
   {
+   "halli": "Tampereen Messu- ja Urheilukeskus",
+   "id": 147608,
+   "koti": "Manse",
+   "lohko": "Lohko B",
+   "pvm": "2027-01-09T15:00:00.000000Z",
+   "tba": false,
+   "tulos": null,
+   "vaihe": "Alkulohkot",
+   "vieras": "PuMu"
+  },
+  {
    "halli": "Joensuu Areena",
    "id": 147626,
    "koti": "PattU",
@@ -58,17 +69,6 @@
    "tulos": null,
    "vaihe": "Alkulohkot",
    "vieras": "Ura"
-  },
-  {
-   "halli": "Tampereen Messu- ja Urheilukeskus",
-   "id": 147608,
-   "koti": "Manse",
-   "lohko": "Lohko B",
-   "pvm": "2027-01-09T18:00:00.000000Z",
-   "tba": false,
-   "tulos": null,
-   "vaihe": "Alkulohkot",
-   "vieras": "PuMu"
   },
   {
    "halli": "Joensuu Areena",
@@ -346,7 +346,7 @@
    "vieras": "SoJy"
   }
  ],
- "paivitetty": "2026-11-30T01:31",
+ "paivitetty": "2026-12-01T07:05",
  "seasonSeries": 3745,
  "taulukot": {
   "Lohko A": [
