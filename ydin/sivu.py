@@ -418,6 +418,12 @@ def talvi_data():
     with open(tiedostot[-1], encoding="utf-8") as f:
         d = json.load(f)
     d["logot"] = {**d.get("logot", {}), **lue_kuvat()["logot"]}
+    # 3.12.2026 (Jugi): joukkueprofiilit ottelukohtaisista tilastoista (ydin/talvipohja.py), koko sarjan näkökulma
+    try:
+        from .talvipohja import sivun_profiilit
+        d["profiilit"] = sivun_profiilit()
+    except Exception as e:
+        print("Talvisuper-profiilit ohitettu:", e)
     return d
 
 def kulku_data():

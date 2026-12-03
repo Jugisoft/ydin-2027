@@ -57,6 +57,58 @@ def paivita(kuluva=None):
             print(f"Talvisuper {k}: {len(d['ottelut'])} ottelua, {len(d['rivit'])} joukkueriviä")
 
 
+# ---------- joukkueprofiilit (YDIN Talvisuper-sivu, koko sarja) ----------
+PROSENTIT = {"KL": ("pe_total", "pe_tries"), "KL0": ("pe_total_b0", "pe_tries_b0"), "KL1": ("pe_total_b1", "pe_tries_b1"),
+             "KL2": ("pe_total_b2", "pe_tries_b2"), "KL3": ("pe_total_b3", "pe_tries_b3")}
+
+
+def _summa(rivit, k, s=""):
+    if k in ("pe_total", "pe_tries"):
+        return sum(r[f"{k}_b{n}{s}"] for r in rivit for n in range(4))
+    return sum(r[k + s] for r in rivit)
+
+
+def _profiili(rivit):
+    """Yhden joukkueen (tai koko sarjan) tunnusluvut otteluriveistä. Prosentit = onnistuneet / yritykset yhteensä."""
+    o = len(rivit)
+    out = {"O": o}
+    for nimi, (onn, yrit) in PROSENTIT.items():
+        a, b = _summa(rivit, onn), _summa(rivit, yrit)
+        out[nimi] = [a, b]                                   # oma sisäpeli
+        va, vb = _summa(rivit, onn, "_opponent"), _summa(rivit, yrit, "_opponent")
+        out["v" + nimi] = [va, vb]                           # vastustajan sisäpeli = oma ulkopeli
+    for k in ("runs", "runs_opponent", "homeruns", "homeruns_opponent", "pe_tries_b3"):
+        out[k] = _summa(rivit, k)
+    return out
+
+
+def profiilit(kausi):
+    """{kausi, joukkueet: {lyh: profiili}, sarja: profiili, otteluita} pelatuista, tilastoiduista otteluista."""
+    d = lue_kausi(kausi)
+    K = d["kentat"]; ott = {o["id"]: o for o in d["ottelut"]}
+    lyh = lambda i: (d["tiimit"].get(str(i)) or [None, "?"])[1]
+    per = {}
+    for r in d["rivit"]:
+        x = dict(zip(K, r)); o = ott.get(x["match_id"])
+        if not o or o["peruttu"] or not o["tulos"] or not x.get("pe_tries_total"):
+            continue
+        per.setdefault(lyh(x["team_id"]), []).append(x)
+    kaikki = [x for v in per.values() for x in v]
+    return {"kausi": kausi, "otteluita": len(kaikki) // 2, "joukkueet": {t: _profiili(v) for t, v in sorted(per.items())},
+            "sarja": _profiili(kaikki) if kaikki else None}
+
+
+def sivun_profiilit():
+    """Talvisuper-sivulle: kuluvan talven profiilit, ja vertailutasoksi edellisen talven profiilit.
+    Ennen kuin kuluvalla talvella on pelattu, sivu näyttää edellisen talven (merkitään selvästi)."""
+    kaudet_ = [k for k in sorted(kaudet.TALVI) if os.path.exists(_polku(k))]
+    if not kaudet_:
+        return None
+    nyt = profiilit(kaudet_[-1])
+    edel = profiilit(kaudet_[-2]) if len(kaudet_) > 1 else None
+    return {"nyt": nyt, "edellinen": edel}
+
+
 def _pvm(s):
     return datetime.datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(HKI).date().isoformat()
 

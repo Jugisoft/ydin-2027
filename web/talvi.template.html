@@ -64,6 +64,33 @@ table.lt b{font:700 1.05rem var(--font-display)}
 .jkohj .t small{font-weight:500;color:var(--muted)}
 .jkohj .r{font:700 .95rem var(--font-display);font-variant-numeric:tabular-nums}
 .jkohj .r.w{color:var(--win)} .jkohj .r.l{color:var(--loss)}
+/* Joukkueprofiilit (3.12.2026): tunnusluvut ottelukohtaisista tilastoista, sävy = ero sarjan tasoon */
+.prof{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.prof .phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.prof h2{font:700 1.5rem var(--font-display);margin:0;line-height:1}
+.prof .phead p{margin:4px 0 0;color:var(--muted);font-size:.88rem;max-width:70ch}
+.prof .huom{background:var(--accent-soft);border-radius:8px;padding:8px 12px;font-size:.88rem}
+.pwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.pt{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-variant-numeric:tabular-nums;font-size:.9rem}
+table.pt th{font:600 .68rem var(--font-display);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:6px 6px 8px;text-align:center;vertical-align:bottom;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+table.pt th[aria-sort]{color:var(--fg)}
+table.pt th.ryhma{cursor:default;border-bottom:0;padding-bottom:0;font-size:.62rem;letter-spacing:.12em}
+table.pt th.ryhma span{display:block;border-bottom:2px solid var(--line);padding-bottom:4px}
+table.pt td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}
+table.pt td.l{text-align:left;position:sticky;left:0;background:var(--surface);z-index:1}
+table.pt td.l button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;font-weight:600}
+table.pt td.l img,table.pt td.l .ph{width:22px;height:22px;object-fit:contain}
+table.pt td.l .ph{border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font:700 .58rem var(--font-display)}
+table.pt td.v{font:600 .98rem var(--font-display);border-radius:0}
+table.pt td.v small{display:block;font:500 .66rem var(--font-body);color:var(--muted);margin-top:1px}
+table.pt td.v.pieni{opacity:.55}
+table.pt tr.oma td{box-shadow:inset 0 2px 0 var(--accent),inset 0 -2px 0 var(--accent)}
+table.pt tr.sarja td{font-weight:700;background:var(--surface-2);border-bottom:0}
+table.pt tr.ei td{color:var(--muted);font-style:italic}
+table.pt td.sep,table.pt th.sep{border-left:2px solid var(--line)}
+.pleg{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:.8rem;color:var(--muted)}
+.pleg .sk{display:inline-flex;align-items:center;gap:6px}
+.pleg .sk i{display:inline-block;width:42px;height:10px;border-radius:3px;background:linear-gradient(90deg,color-mix(in srgb,var(--loss) 38%,transparent),transparent 45%,transparent 55%,color-mix(in srgb,var(--win) 38%,transparent))}
 </style>
 
 <!--SISALTO-->
@@ -90,6 +117,8 @@ table.lt b{font:700 1.05rem var(--font-display)}
     <div id="taulut" class="side2" style="position:static"></div>
   </div>
 </div>
+<section class="prof" id="prof" hidden aria-label="Joukkueprofiilit"></section>
+
 <p class="note">Ajat Suomen aikaa. Lohkotaulukon järjestys: voitot, jaksoero, juoksuero (alustava – virallinen järjestys pesistulokset.fi:ssä). Ottelurivi avaa ottelun pesistulokset.fi:ssä. Lähde: pesistulokset.fi, päivitetty <span id="pv"></span>.</p>
 
 <!--SKRIPTI-->
@@ -204,5 +233,79 @@ $("tabs").addEventListener("click", e => { const b = e.target.closest("button");
 $("chips").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; st.jk = b.dataset.t==="Kaikki" ? null : b.dataset.t; piirra(); });
 $("taulut").addEventListener("click", e => { const b = e.target.closest("button[data-t]"); if(!b) return; st.jk = st.jk===b.dataset.t ? null : b.dataset.t; piirra(); });
 $("tulevat").addEventListener("change", e => { st.tulevat = e.target.checked; piirra(); });
+// ---------- Joukkueprofiilit (3.12.2026, Jugi): koko sarjan tunnusluvut ottelukohtaisista tilastoista ----------
+const P = D.profiilit;
+const SARAKKEET = [
+  // [avain, otsikko, ryhmä, tyyppi, parempi, selite]
+  ["KL","KL%","Sisäpeli","p",1,"Kärkilyöntiprosentti: onnistuneet / yritykset, kaikki tilanteet"],
+  ["KL0","0-tilanne","Sisäpeli","p",1,"0-tilanteessa kentälle pääsy (KL%0)"],
+  ["KL1","1-tilanne","Sisäpeli","p",1,"1-tilanteen purku: kärkilyönti 1. pesältä (KL%1)"],
+  ["KL2","2-tilanne","Sisäpeli","p",1,"2-tilanteen purku: kärkilyönti 2. pesältä (KL%2)"],
+  ["KL3","Kotiutus","Sisäpeli","p",1,"Kotiutus kolmospesältä: kärkilyönti 3. pesältä (KL%3)"],
+  ["t3","3-tilanteet","Sisäpeli","m",1,"Kolmostilanteet (kotiutusyritykset) ottelua kohden"],
+  ["runs","Juoksut","Sisäpeli","m",1,"Juoksut ottelua kohden (ilman kotiutuskilpailua)"],
+  ["vKLt","Torjunta","Ulkopeli","p",1,"Torjunta-%: vastustajan epäonnistuneet kärkilyönnit / yritykset"],
+  ["vKL0","Vast. 0-til.","Ulkopeli","p",-1,"Vastustajan 0-tilanteessa kentälle pääsy – pienempi on parempi"],
+  ["vKL3","Vast. kotiutus","Ulkopeli","p",-1,"Vastustajan kotiutus kolmospesältä – pienempi on parempi"],
+  ["runs_opponent","Vastaan","Ulkopeli","m",-1,"Juoksut vastaan ottelua kohden – pienempi on parempi"],
+];
+const PIENI = 10;
+const fi = (x,d=1) => x==null||isNaN(x) ? "–" : x.toLocaleString("fi-FI",{minimumFractionDigits:d,maximumFractionDigits:d});
+function arvo(p, k){
+  if(!p) return null;
+  if(k==="vKLt"){ const [a,b]=p.vKL; return b ? {v:100*(b-a)/b, a:b-a, b} : null; }
+  if(k==="t3") return p.O ? {v:p.pe_tries_b3/p.O} : null;
+  if(k==="runs"||k==="runs_opponent") return p.O ? {v:p[k]/p.O} : null;
+  const [a,b]=p[k]; return b ? {v:100*a/b, a, b} : null;
+}
+const ps = {kausi:null, jarj:null, suunta:-1};
+function profiiliKausi(){
+  if(!P) return null;
+  const vaihtoehdot = [P.nyt, P.edellinen].filter(x=>x && x.otteluita);
+  if(!vaihtoehdot.length) return null;
+  if(!ps.kausi || !vaihtoehdot.some(x=>x.kausi===ps.kausi)) ps.kausi = vaihtoehdot[0].kausi;
+  return {valittu: vaihtoehdot.find(x=>x.kausi===ps.kausi), vaihtoehdot};
+}
+function profiilit(){
+  const el = $("prof"), pk = profiiliKausi();
+  if(!pk){ el.hidden = true; return; }
+  el.hidden = false;
+  const k = pk.valittu, S = k.sarja, kuluva = P.nyt && k.kausi===P.nyt.kausi;
+  // joukkueet: valitun lohkon (kuluvan talven otteluohjelma) joukkueet; muuten kaikki, joilla dataa tai otteluita
+  const lohkon = st.l ? new Set(O.filter(o=>o.lohko===st.l).flatMap(o=>[o.koti,o.vieras])) : null;
+  const nimet = [...new Set([...(lohkon ? [...lohkon] : JK), ...(lohkon ? [] : Object.keys(k.joukkueet))])];
+  let rivit = nimet.map(t => ({t, p:k.joukkueet[t], arvot:Object.fromEntries(SARAKKEET.map(([c])=>[c, arvo(k.joukkueet[t], c)]))}));
+  const kk = ps.jarj || "KL";
+  rivit.sort((a,b) => (!a.p)-(!b.p) || ((b.arvot[kk]?.v??-1e9)-(a.arvot[kk]?.v??-1e9))*(ps.jarj?-ps.suunta:1) || a.t.localeCompare(b.t,"fi"));
+  const sa = Object.fromEntries(SARAKKEET.map(([c])=>[c, arvo(S, c)]));
+  const savy = (c, x) => { const s = SARAKKEET.find(z=>z[0]===c); if(!x||!sa[c]) return "";
+    const ero = (x.v - sa[c].v) * s[4], asteikko = s[3]==="p" ? 8 : (sa[c].v*0.35 || 1);
+    const t = Math.max(-1, Math.min(1, ero/asteikko)); if(Math.abs(t)<0.08) return "";
+    return `background:color-mix(in srgb,var(${t>0?"--win":"--loss"}) ${Math.round(Math.abs(t)*34)}%,transparent)`; };
+  const solu = (c, x, sarja) => { const s = SARAKKEET.find(z=>z[0]===c);
+    if(!x) return `<td class="v${s[2]==="Ulkopeli"&&c==="vKLt"?" sep":""}">–</td>`;
+    const pieni = s[3]==="p" && x.b!=null && x.b<PIENI;
+    return `<td class="v${pieni?" pieni":""}${c==="vKLt"?" sep":""}" style="${sarja?"":savy(c,x)}" title="${esc(s[5])}${x.b!=null?` · ${x.a}/${x.b}`:""}${pieni?" · pieni otanta":""}">${s[3]==="p"?fi(x.v)+"&#8239;%":fi(x.v)}${x.b!=null?`<small>${x.a}/${x.b}</small>`:""}</td>`; };
+  const ryhmat = [["Sisäpeli",7],["Ulkopeli",4]];
+  el.innerHTML = `<div class="phead"><div><span class="eyebrow">Koko sarja</span><h2>Joukkueprofiilit</h2>
+      <p>Joukkueiden sisä- ja ulkopeli ottelukohtaisista tilastoista. Sävy kertoo eron sarjan tasoon: vihreä parempi, punainen heikompi. Prosentit ovat onnistuneet / yritykset koko jaksolta. Otsikkoa napauttamalla järjestys vaihtuu.</p></div>
+      ${pk.vaihtoehdot.length>1?`<div class="tabs" role="group" aria-label="Talvi">${pk.vaihtoehdot.map(x=>`<button data-pk="${x.kausi}" aria-pressed="${x.kausi===k.kausi}">Talvi ${x.kausi}</button>`).join("")}</div>`:""}</div>
+    ${!kuluva?`<div class="huom"><b>Talvisuper ${esc(k.kausi)} (viime talvi)</b> – vertailutaso ennen kautta. Talven ${esc(P.nyt?.kausi??"")} profiilit alkavat ensimmäisestä pelatusta ottelusta. Viime talven sarjassa eivät pelanneet kaikki tämän talven joukkueet.</div>`:""}
+    <div class="pwrap"><table class="pt"><thead>
+      <tr><th class="ryhma"></th><th class="ryhma"></th>${ryhmat.map(([n,s],i)=>`<th class="ryhma${i?" sep":""}" colspan="${s}"><span>${n}</span></th>`).join("")}</tr>
+      <tr><th style="text-align:left;cursor:default">Joukkue</th><th style="cursor:default" title="Ottelut">O</th>${SARAKKEET.map(([c,n,,,,sel])=>`<th data-s="${c}" class="${c==="vKLt"?"sep":""}" title="${esc(sel)}"${kk===c?` aria-sort="${ps.jarj&&ps.suunta>0?"ascending":"descending"}"`:""}>${n}</th>`).join("")}</tr></thead><tbody>
+      ${rivit.map(r => r.p ? `<tr class="${r.t===st.jk?"oma":""}"><td class="l"><button data-t="${esc(r.t)}">${logo(r.t)}${esc(r.t)}</button></td><td>${r.p.O}</td>${SARAKKEET.map(([c])=>solu(c, r.arvot[c])).join("")}</tr>`
+        : `<tr class="ei ${r.t===st.jk?"oma":""}"><td class="l"><button data-t="${esc(r.t)}">${logo(r.t)}${esc(r.t)}</button></td><td colspan="${SARAKKEET.length+1}">ei otteluita talvella ${esc(k.kausi)}</td></tr>`).join("")}
+      ${S?`<tr class="sarja"><td class="l">Sarja</td><td>${k.otteluita}</td>${SARAKKEET.map(([c])=>solu(c, sa[c], true)).join("")}</tr>`:""}
+    </tbody></table></div>
+    <div class="pleg"><span class="sk"><i></i>heikompi – sarjan taso – parempi</span><span>Haalea luku = alle ${PIENI} yritystä (pieni otanta)</span><span>Talvisuper lasketaan erikseen Superpesiksestä</span></div>`;
+}
+$("prof").addEventListener("click", e => {
+  const th = e.target.closest("th[data-s]"); if(th){ const c = th.dataset.s; ps.suunta = ps.jarj===c ? -ps.suunta : -1; ps.jarj = c; profiilit(); return; }
+  const pk = e.target.closest("button[data-pk]"); if(pk){ ps.kausi = +pk.dataset.pk; profiilit(); return; }
+  const b = e.target.closest("button[data-t]"); if(b){ st.jk = st.jk===b.dataset.t ? null : b.dataset.t; piirra(); }
+});
+const _piirra = piirra;
+piirra = function(){ _piirra(); profiilit(); };
 piirra();
 </script>

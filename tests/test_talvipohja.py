@@ -19,3 +19,13 @@ def test_kpl_rivit_vain_kpl_ja_pelatut():
     assert r[0]["vastustaja"] == "IPV" and r[0]["kotona"] and r[0]["voitto"]
     assert r[0]["pvm"] == "2026-01-10"             # Helsingin aika (22.30Z = seuraava päivä)
     assert r[0]["data"]["runs"] == 5 and r[0]["sarja"] == "talvisuper"
+
+
+def test_profiili_prosentit_summista():
+    from ydin.talvipohja import _profiili
+    a = {k: 0 for k in KENTAT}; b = dict(a)
+    a.update(pe_total_b0=3, pe_tries_b0=4, pe_total_b0_opponent=1, pe_tries_b0_opponent=5, runs=4, pe_tries_b3=2)
+    b.update(pe_total_b0=1, pe_tries_b0=6, pe_total_b3=2, pe_tries_b3=3, runs=2)
+    p = _profiili([a, b])
+    assert p["O"] == 2 and p["KL0"] == [4, 10] and p["KL"] == [6, 13] and p["vKL0"] == [1, 5]
+    assert p["runs"] == 6 and p["pe_tries_b3"] == 5
