@@ -41,6 +41,11 @@ jobs:
         run: python -m ydin.talvi
       - run: python -m ydin.historia
       - run: python -m ydin.lukkarit
+      - name: YDIN Sisältö -tietokanta hereillä (Supabase pysäyttää ilmaisen projektin viikon hiljaiselon jälkeen, 3.12.2026)
+        continue-on-error: true
+        run: |
+          curl -fsS --max-time 30 "https://oflffauxlpwrufkijxvl.supabase.co/rest/v1/podcast_nostot?select=id&limit=1" \
+            -H "apikey: sb_publishable_92je7YGANpmvcFTJrL54Gg_wEFJ7Rzb" -o /dev/null && echo "YDIN Sisältö vastaa"
       - name: Siirtoseuranta KPL Keskuksen kautta (Jarvis, 30.10.2026)
         continue-on-error: true
         run: |
