@@ -9,7 +9,7 @@ Päättyneet kaudet haetaan vain kerran (välimuisti), kuluva joka ajolla: 2 hak
 Ajo: python -m ydin.talvipohja [--kausi 2027]"""
 import argparse, datetime, gzip, json, os
 from zoneinfo import ZoneInfo
-from . import haku, kaudet
+from . import haku, kaudet, pisteytys
 from .ennuste import KENTAT, lue_kausi as lue_superpesis
 
 JUURI = os.path.join(os.path.dirname(__file__), "..")
@@ -126,8 +126,17 @@ def kpl_rivit(d, sarja):
         if not (data.get("pe_tries_total") or 0):   # tilastoimaton ottelu (ei kärkilyöntejä) jätetään pois
             continue
         out.append({"id": x["match_id"], "sarja": sarja, "kausi": d["kausi"], "vaihe": x["series_phase_id"], "pvm": _pvm(o["pvm"]),
-                    "vastustaja": lyh(x["opponent_team_id"]), "kotona": bool(x["is_home"]), "voitto": bool(x["won"]), "tulos": o["tulos"], "data": data})
+                    "vastustaja": lyh(x["opponent_team_id"]), "kotona": bool(x["is_home"]), "voitto": bool(x["won"]), "tulos": o["tulos"], "data": data, "_tiimi": x["team_id"]})
     return sorted(out, key=lambda r: (r["pvm"], r["id"]))
+
+
+def lisaa_pisteytys(rivit):
+    """3. lyönnin pisteytys (ks. pisteytys.py) rivien dataan. Jos tapahtumia ei ole, kentät jäävät pois."""
+    talvi = pisteytys.talvisuper([(r["id"], r["_tiimi"]) for r in rivit if r["sarja"] == "talvisuper"])
+    for r in rivit:
+        tiimi = r.pop("_tiimi")
+        p = talvi.get(r["id"]) if r["sarja"] == "talvisuper" else pisteytys.superpesis(r["kausi"], r["id"], tiimi)
+        r["data"].update(p or {})
 
 
 def vie_keskukseen():
@@ -142,6 +151,7 @@ def vie_keskukseen():
     for k in sorted(kaudet.TALVI):
         if os.path.exists(_polku(k)):
             rivit += kpl_rivit(lue_kausi(k), "talvisuper")
+    lisaa_pisteytys(rivit)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "kpl_ottelut.json"), "w", encoding="utf-8") as f:
         json.dump({"paivitetty": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"), "ottelut": rivit}, f, ensure_ascii=False, indent=0)
