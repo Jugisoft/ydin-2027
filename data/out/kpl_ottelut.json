@@ -1,5 +1,5 @@
 {
-"paivitetty": "2026-12-16T08:45:49+00:00",
+"paivitetty": "2026-12-16T08:56:18+00:00",
 "ottelut": [
 {
 "id": 128955,
@@ -34,7 +34,13 @@
 "pe_total_b2": 12,
 "pe_total_b2_opponent": 8,
 "pe_total_b3": 9,
-"pe_total_b3_opponent": 3
+"pe_total_b3_opponent": 3,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 6
 }
 },
 {
@@ -70,7 +76,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 6,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 4,
+"p3_sisa_1": 0,
+"p3_sisa_0": 7
 }
 },
 {
@@ -106,7 +118,13 @@
 "pe_total_b2": 10,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 6,
-"pe_total_b3_opponent": 4
+"pe_total_b3_opponent": 4,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 3,
+"p3_sisa_1": 1,
+"p3_sisa_0": 11
 }
 },
 {
@@ -142,7 +160,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 4,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 4,
+"p3_ulko_1": 1,
+"p3_ulko_0": 0,
+"p3_sisa_2": 3,
+"p3_sisa_1": 0,
+"p3_sisa_0": 9
 }
 },
 {
@@ -178,7 +202,13 @@
 "pe_total_b2": 6,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 1,
-"pe_total_b3_opponent": 4
+"pe_total_b3_opponent": 4,
+"p3_ulko_2": 5,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 0,
+"p3_sisa_1": 1,
+"p3_sisa_0": 9
 }
 },
 {
@@ -214,7 +244,13 @@
 "pe_total_b2": 6,
 "pe_total_b2_opponent": 6,
 "pe_total_b3": 2,
-"pe_total_b3_opponent": 5
+"pe_total_b3_opponent": 5,
+"p3_ulko_2": 2,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 7
 }
 },
 {
@@ -250,7 +286,13 @@
 "pe_total_b2": 10,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 14,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 4,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 5,
+"p3_sisa_1": 0,
+"p3_sisa_0": 11
 }
 },
 {
@@ -286,7 +328,13 @@
 "pe_total_b2": 6,
 "pe_total_b2_opponent": 8,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 11
+"pe_total_b3_opponent": 11,
+"p3_ulko_2": 3,
+"p3_ulko_1": 2,
+"p3_ulko_0": 0,
+"p3_sisa_2": 2,
+"p3_sisa_1": 0,
+"p3_sisa_0": 11
 }
 },
 {
@@ -322,7 +370,13 @@
 "pe_total_b2": 10,
 "pe_total_b2_opponent": 6,
 "pe_total_b3": 6,
-"pe_total_b3_opponent": 6
+"pe_total_b3_opponent": 6,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 5,
+"p3_sisa_1": 0,
+"p3_sisa_0": 6
 }
 },
 {
@@ -358,7 +412,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 11,
-"pe_total_b3_opponent": 4
+"pe_total_b3_opponent": 4,
+"p3_ulko_2": 2,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 3,
+"p3_sisa_1": 1,
+"p3_sisa_0": 5
 }
 },
 {
@@ -394,7 +454,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 2,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 9
 }
 },
 {
@@ -430,7 +496,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 8,
 "pe_total_b3": 2,
-"pe_total_b3_opponent": 6
+"pe_total_b3_opponent": 6,
+"p3_ulko_2": 2,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 0,
+"p3_sisa_0": 5
 }
 },
 {
@@ -466,7 +538,13 @@
 "pe_total_b2": 11,
 "pe_total_b2_opponent": 3,
 "pe_total_b3": 8,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 6,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 4,
+"p3_sisa_0": 9
 }
 },
 {
@@ -502,7 +580,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 4,
-"pe_total_b3_opponent": 3
+"pe_total_b3_opponent": 3,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 2,
+"p3_sisa_2": 3,
+"p3_sisa_1": 1,
+"p3_sisa_0": 8
 }
 },
 {
@@ -538,7 +622,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 8,
 "pe_total_b3": 7,
-"pe_total_b3_opponent": 6
+"pe_total_b3_opponent": 6,
+"p3_ulko_2": 2,
+"p3_ulko_1": 0,
+"p3_ulko_0": 2,
+"p3_sisa_2": 0,
+"p3_sisa_1": 0,
+"p3_sisa_0": 8
 }
 },
 {
@@ -574,7 +664,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 6,
+"p3_ulko_1": 1,
+"p3_ulko_0": 0,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 10
 }
 },
 {
@@ -610,7 +706,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 11,
 "pe_total_b3": 0,
-"pe_total_b3_opponent": 8
+"pe_total_b3_opponent": 8,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 1,
+"p3_sisa_1": 2,
+"p3_sisa_0": 5
 }
 },
 {
@@ -646,7 +748,13 @@
 "pe_total_b2": 13,
 "pe_total_b2_opponent": 3,
 "pe_total_b3": 8,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 5,
+"p3_ulko_1": 2,
+"p3_ulko_0": 0,
+"p3_sisa_2": 5,
+"p3_sisa_1": 1,
+"p3_sisa_0": 9
 }
 },
 {
@@ -682,7 +790,13 @@
 "pe_total_b2": 11,
 "pe_total_b2_opponent": 10,
 "pe_total_b3": 9,
-"pe_total_b3_opponent": 5
+"pe_total_b3_opponent": 5,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 6,
+"p3_sisa_1": 2,
+"p3_sisa_0": 12
 }
 },
 {
@@ -718,7 +832,13 @@
 "pe_total_b2": 11,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 16,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 4,
+"p3_ulko_1": 0,
+"p3_ulko_0": 2,
+"p3_sisa_2": 2,
+"p3_sisa_1": 4,
+"p3_sisa_0": 12
 }
 },
 {
@@ -754,7 +874,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 6,
 "pe_total_b3": 6,
-"pe_total_b3_opponent": 3
+"pe_total_b3_opponent": 3,
+"p3_ulko_2": 1,
+"p3_ulko_1": 1,
+"p3_ulko_0": 0,
+"p3_sisa_2": 2,
+"p3_sisa_1": 0,
+"p3_sisa_0": 6
 }
 },
 {
@@ -790,7 +916,13 @@
 "pe_total_b2": 10,
 "pe_total_b2_opponent": 9,
 "pe_total_b3": 6,
-"pe_total_b3_opponent": 11
+"pe_total_b3_opponent": 11,
+"p3_ulko_2": 5,
+"p3_ulko_1": 0,
+"p3_ulko_0": 3,
+"p3_sisa_2": 2,
+"p3_sisa_1": 3,
+"p3_sisa_0": 13
 }
 },
 {
@@ -826,7 +958,13 @@
 "pe_total_b2": 6,
 "pe_total_b2_opponent": 9,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 10
+"pe_total_b3_opponent": 10,
+"p3_ulko_2": 4,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 2,
+"p3_sisa_1": 1,
+"p3_sisa_0": 12
 }
 },
 {
@@ -862,7 +1000,13 @@
 "pe_total_b2": 12,
 "pe_total_b2_opponent": 6,
 "pe_total_b3": 8,
-"pe_total_b3_opponent": 3
+"pe_total_b3_opponent": 3,
+"p3_ulko_2": 1,
+"p3_ulko_1": 1,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 4,
+"p3_sisa_0": 8
 }
 },
 {
@@ -898,7 +1042,13 @@
 "pe_total_b2": 5,
 "pe_total_b2_opponent": 3,
 "pe_total_b3": 0,
-"pe_total_b3_opponent": 0
+"pe_total_b3_opponent": 0,
+"p3_ulko_2": 4,
+"p3_ulko_1": 1,
+"p3_ulko_0": 0,
+"p3_sisa_2": 0,
+"p3_sisa_1": 1,
+"p3_sisa_0": 12
 }
 },
 {
@@ -934,7 +1084,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 3,
+"p3_ulko_1": 1,
+"p3_ulko_0": 2,
+"p3_sisa_2": 1,
+"p3_sisa_1": 2,
+"p3_sisa_0": 7
 }
 },
 {
@@ -970,7 +1126,13 @@
 "pe_total_b2": 10,
 "pe_total_b2_opponent": 4,
 "pe_total_b3": 6,
-"pe_total_b3_opponent": 3
+"pe_total_b3_opponent": 3,
+"p3_ulko_2": 4,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 4,
+"p3_sisa_1": 1,
+"p3_sisa_0": 7
 }
 },
 {
@@ -1006,7 +1168,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 9,
-"pe_total_b3_opponent": 3
+"pe_total_b3_opponent": 3,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 3,
+"p3_sisa_1": 0,
+"p3_sisa_0": 9
 }
 },
 {
@@ -1042,7 +1210,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 5,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 2,
+"p3_sisa_1": 1,
+"p3_sisa_0": 1
 }
 },
 {
@@ -1078,7 +1252,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 6
+"pe_total_b3_opponent": 6,
+"p3_ulko_2": 5,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 4,
+"p3_sisa_1": 0,
+"p3_sisa_0": 11
 }
 },
 {
@@ -1114,7 +1294,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 2,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 1,
+"p3_ulko_1": 1,
+"p3_ulko_0": 0,
+"p3_sisa_2": 0,
+"p3_sisa_1": 3,
+"p3_sisa_0": 11
 }
 },
 {
@@ -1150,7 +1336,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 8,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 9
+"pe_total_b3_opponent": 9,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 2,
+"p3_sisa_1": 1,
+"p3_sisa_0": 7
 }
 },
 {
@@ -1186,7 +1378,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 13,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 2,
+"p3_ulko_1": 1,
+"p3_ulko_0": 1,
+"p3_sisa_2": 2,
+"p3_sisa_1": 0,
+"p3_sisa_0": 7
 }
 },
 {
@@ -1222,7 +1420,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 7,
-"pe_total_b3_opponent": 6
+"pe_total_b3_opponent": 6,
+"p3_ulko_2": 0,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 2,
+"p3_sisa_1": 0,
+"p3_sisa_0": 12
 }
 },
 {
@@ -1258,7 +1462,13 @@
 "pe_total_b2": 5,
 "pe_total_b2_opponent": 4,
 "pe_total_b3": 1,
-"pe_total_b3_opponent": 0
+"pe_total_b3_opponent": 0,
+"p3_ulko_2": 2,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 4,
+"p3_sisa_1": 0,
+"p3_sisa_0": 6
 }
 },
 {
@@ -1294,7 +1504,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 9,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 3,
+"p3_sisa_2": 0,
+"p3_sisa_1": 0,
+"p3_sisa_0": 10
 }
 },
 {
@@ -1330,7 +1546,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 4,
-"pe_total_b3_opponent": 8
+"pe_total_b3_opponent": 8,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 2,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 7
 }
 },
 {
@@ -1366,7 +1588,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 9,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 5
+"pe_total_b3_opponent": 5,
+"p3_ulko_2": 4,
+"p3_ulko_1": 0,
+"p3_ulko_0": 3,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 5
 }
 },
 {
@@ -1402,7 +1630,13 @@
 "pe_total_b2": 3,
 "pe_total_b2_opponent": 13,
 "pe_total_b3": 0,
-"pe_total_b3_opponent": 11
+"pe_total_b3_opponent": 11,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 3,
+"p3_sisa_2": 0,
+"p3_sisa_1": 1,
+"p3_sisa_0": 8
 }
 },
 {
@@ -1438,7 +1672,13 @@
 "pe_total_b2": 11,
 "pe_total_b2_opponent": 6,
 "pe_total_b3": 9,
-"pe_total_b3_opponent": 4
+"pe_total_b3_opponent": 4,
+"p3_ulko_2": 2,
+"p3_ulko_1": 1,
+"p3_ulko_0": 1,
+"p3_sisa_2": 8,
+"p3_sisa_1": 0,
+"p3_sisa_0": 4
 }
 },
 {
@@ -1474,7 +1714,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 12,
-"pe_total_b3_opponent": 5
+"pe_total_b3_opponent": 5,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 2,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 9
 }
 },
 {
@@ -1510,7 +1756,13 @@
 "pe_total_b2": 6,
 "pe_total_b2_opponent": 6,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 6,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 8
 }
 },
 {
@@ -1546,7 +1798,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 4,
 "pe_total_b3": 7,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 3,
+"p3_sisa_1": 0,
+"p3_sisa_0": 7
 }
 },
 {
@@ -1582,7 +1840,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 8,
-"pe_total_b3_opponent": 4
+"pe_total_b3_opponent": 4,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 1,
+"p3_sisa_1": 0,
+"p3_sisa_0": 3
 }
 },
 {
@@ -1618,7 +1882,13 @@
 "pe_total_b2": 6,
 "pe_total_b2_opponent": 9,
 "pe_total_b3": 2,
-"pe_total_b3_opponent": 4
+"pe_total_b3_opponent": 4,
+"p3_ulko_2": 4,
+"p3_ulko_1": 1,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 4
 }
 },
 {
@@ -1654,7 +1924,13 @@
 "pe_total_b2": 12,
 "pe_total_b2_opponent": 9,
 "pe_total_b3": 8,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 3,
+"p3_sisa_1": 0,
+"p3_sisa_0": 10
 }
 },
 {
@@ -1690,7 +1966,13 @@
 "pe_total_b2": 11,
 "pe_total_b2_opponent": 2,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 6,
+"p3_ulko_1": 0,
+"p3_ulko_0": 2,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 6
 }
 },
 {
@@ -1726,7 +2008,13 @@
 "pe_total_b2": 6,
 "pe_total_b2_opponent": 4,
 "pe_total_b3": 3,
-"pe_total_b3_opponent": 5
+"pe_total_b3_opponent": 5,
+"p3_ulko_2": 1,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 0,
+"p3_sisa_1": 0,
+"p3_sisa_0": 5
 }
 },
 {
@@ -1762,7 +2050,13 @@
 "pe_total_b2": 9,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 3,
+"p3_ulko_1": 0,
+"p3_ulko_0": 2,
+"p3_sisa_2": 1,
+"p3_sisa_1": 0,
+"p3_sisa_0": 3
 }
 },
 {
@@ -1798,7 +2092,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 4
+"pe_total_b3_opponent": 4,
+"p3_ulko_2": 5,
+"p3_ulko_1": 0,
+"p3_ulko_0": 4,
+"p3_sisa_2": 1,
+"p3_sisa_1": 0,
+"p3_sisa_0": 8
 }
 },
 {
@@ -1834,7 +2134,13 @@
 "pe_total_b2": 10,
 "pe_total_b2_opponent": 3,
 "pe_total_b3": 6,
-"pe_total_b3_opponent": 0
+"pe_total_b3_opponent": 0,
+"p3_ulko_2": 2,
+"p3_ulko_1": 0,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 1,
+"p3_sisa_0": 10
 }
 },
 {
@@ -1870,7 +2176,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 10,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 8
+"pe_total_b3_opponent": 8,
+"p3_ulko_2": 2,
+"p3_ulko_1": 1,
+"p3_ulko_0": 0,
+"p3_sisa_2": 0,
+"p3_sisa_1": 1,
+"p3_sisa_0": 12
 }
 },
 {
@@ -1906,7 +2218,13 @@
 "pe_total_b2": 10,
 "pe_total_b2_opponent": 5,
 "pe_total_b3": 5,
-"pe_total_b3_opponent": 1
+"pe_total_b3_opponent": 1,
+"p3_ulko_2": 6,
+"p3_ulko_1": 1,
+"p3_ulko_0": 1,
+"p3_sisa_2": 1,
+"p3_sisa_1": 0,
+"p3_sisa_0": 10
 }
 },
 {
@@ -1942,7 +2260,13 @@
 "pe_total_b2": 7,
 "pe_total_b2_opponent": 9,
 "pe_total_b3": 2,
-"pe_total_b3_opponent": 9
+"pe_total_b3_opponent": 9,
+"p3_ulko_2": 1,
+"p3_ulko_1": 1,
+"p3_ulko_0": 0,
+"p3_sisa_2": 2,
+"p3_sisa_1": 0,
+"p3_sisa_0": 7
 }
 },
 {
@@ -1978,7 +2302,13 @@
 "pe_total_b2": 8,
 "pe_total_b2_opponent": 7,
 "pe_total_b3": 7,
-"pe_total_b3_opponent": 2
+"pe_total_b3_opponent": 2,
+"p3_ulko_2": 7,
+"p3_ulko_1": 0,
+"p3_ulko_0": 0,
+"p3_sisa_2": 2,
+"p3_sisa_1": 0,
+"p3_sisa_0": 7
 }
 }
 ]
