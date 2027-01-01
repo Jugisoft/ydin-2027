@@ -87,6 +87,9 @@ textarea{min-height:76px;resize:vertical}
 .muisti .meta{display:block;margin-top:5px;line-height:1.45}
 .muisti.ok b,.muisti.ok p{opacity:.55}
 .muisti.ok b{text-decoration:line-through}
+.kortti.tiitinen{border-style:dashed}
+.chip.ehdolla{background:var(--sand-soft)}
+.chip.listalla{background:var(--accent);color:var(--on-accent)}
 .chip.ristiriita{background:color-mix(in srgb,var(--loss) 20%,transparent)}
 .viikonvinkit{max-width:820px;margin-top:14px}
 .viikonvinkit h4{font:700 .75rem var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
@@ -242,7 +245,8 @@ async function paivitaNosto(n, muutos){
 
 /* ---------- Jaksot: koosteet ja muistilista ---------- */
 let JAKSOT = [], MUISTI = [], JAKSO = null, RAJAUS = "avoimet";
-const MTYYPIT = {lupaus: "Luvattu", ennustus: "Ennustukset", vaite: "Väitteet", avoin_kysymys: "Kysymykset", aihe: "Aiheet", luku: "Luvut", vakiojuttu: "Vakiojutut"};
+const MTYYPIT = {lupaus: "Luvattu", ennustus: "Ennustukset", vaite: "Väitteet", avoin_kysymys: "Kysymykset", aihe: "Aiheet", luku: "Luvut", vakiojuttu: "Vakiojutut", tiitinen: "Tiitisen lista"};
+const TIITINEN = {puhuttu: ["listalla", "Listalla"], avoin: ["ehdolla", "Ehdolla"], kasitelty: ["", "Pois listalta"]};
 const TARKISTUS = {vahvistettu: "Vahvistettu", ristiriita: "Täsmennettävää", mielipide: "Mielipide", "ei tarkistettu": "Ei tarkistettu"};
 const SEURAT = {IPV: "Imatran Pallo-Veikot", JoMa: "Joensuun Maila", KeKi: "Kempeleen Kiri", KiPa: "Kiteen Pallo", KPL: "Kouvolan Pallonlyöjät Kopla", Manse: "Tampere", PattU: "Pattijoen Urheilijat", PuMu: "Puna-Mustat Helsinki", SoJy: "Sotkamon Jymy", Tahko: "Hyvinkään", Ura: "Kannuksen", ViVe: "Vimpelin Veto"};
 const kello = s => `${Math.floor(s/3600)}.${String(Math.floor(s/60)%60).padStart(2,"0")}.${String(s%60).padStart(2,"0")}`;
@@ -255,12 +259,12 @@ async function lataaJaksot(){
   JAKSOT = a.data || []; MUISTI = b.data || []; JAKSO = JAKSO || JAKSOT[0]?.id; piirraJaksot();
 }
 function muistiRivi(m, jaksonNimi){
-  const ok = m.tila === "kasitelty", j = JAKSOT.find(x => x.id === m.jakso_id);
+  const tl = m.tyyppi === "tiitinen", ok = m.tila === "kasitelty", j = JAKSOT.find(x => x.id === m.jakso_id);
   return `<li class="muisti${ok ? " ok" : ""}">
-    ${m.tila === "puhuttu" ? `<span class="piste"></span>` : `<input type="checkbox" data-muisti="${m.id}"${ok ? " checked" : ""} aria-label="Käsitelty: ${esc(m.otsikko)}">`}
+    ${tl || m.tila === "puhuttu" ? `<span class="piste"></span>` : `<input type="checkbox" data-muisti="${m.id}"${ok ? " checked" : ""} aria-label="Käsitelty: ${esc(m.otsikko)}">`}
     <div><b>${esc(m.otsikko)}</b><p>${esc(m.teksti)}</p>
       ${m.jatko ? `<p class="jatko">${esc(m.jatko)}</p>` : ""}
-      <span class="meta">${m.tarkistus === "ei tarkistettu" && !["vaite", "aihe", "luku"].includes(m.tyyppi) ? "" : `<span class="chip ${m.tarkistus.replace(/ /g, "-")}">${TARKISTUS[m.tarkistus]}</span>`}${jaksonNimi && j ? `Jakso ${j.numero} · ` : ""}${kello(m.alku_s)} · ${esc(m.puhuja)}</span>
+      <span class="meta">${tl ? `<span class="chip ${TIITINEN[m.tila][0]}">${TIITINEN[m.tila][1]}</span>` : m.tarkistus === "ei tarkistettu" && !["vaite", "aihe", "luku"].includes(m.tyyppi) ? "" : `<span class="chip ${m.tarkistus.replace(/ /g, "-")}">${TARKISTUS[m.tarkistus]}</span>`}${jaksonNimi && j ? `Jakso ${j.numero} · ` : ""}${kello(m.alku_s)} · ${esc(m.puhuja)}</span>
       ${m.tarkistus_huom ? `<span class="meta">${esc(m.tarkistus_huom)}</span>` : ""}</div></li>`;
 }
 function ryhmat(R, jaksonNimi){
@@ -269,16 +273,22 @@ function ryhmat(R, jaksonNimi){
 }
 function piirraJaksot(){
   const q = $("jhaku").value.trim().toLowerCase();
-  $("jaksoLista").innerHTML = JAKSOT.length ? JAKSOT.map(j => { const n = MUISTI.filter(m => m.jakso_id === j.id && m.tila === "avoin").length;
-    return `<button class="kortti" type="button" data-id="${esc(j.id)}" aria-current="${!q && j.id === JAKSO}"><b>Jakso ${j.numero} · kausi ${j.kausi}</b><small>${esc(j.vieraat.join(" · "))}<br>${n} avointa kohtaa</small></button>`; }).join("")
+  $("jaksoLista").innerHTML = JAKSOT.length ? JAKSOT.map(j => { const n = MUISTI.filter(m => m.jakso_id === j.id && m.tyyppi !== "tiitinen" && m.tila === "avoin").length;
+    return `<button class="kortti" type="button" data-id="${esc(j.id)}" aria-current="${!q && j.id === JAKSO}"><b>Jakso ${j.numero} · kausi ${j.kausi}</b><small>${esc(j.vieraat.join(" · "))}<br>${n} avointa kohtaa</small></button>`; }).join("") + `<button class="kortti tiitinen" type="button" data-id="tiitinen" aria-current="${!q && JAKSO === "tiitinen"}"><b>Tiitisen lista</b><small>Kaikki listalle nimetyt jaksosta 1 alkaen<br>${MUISTI.filter(m => m.tyyppi === "tiitinen" && m.tila === "puhuttu").length} listalla · ${MUISTI.filter(m => m.tyyppi === "tiitinen" && m.tila === "avoin").length} ehdolla</small></button>`
     : `<div class="tyhja">Ensimmäinen kooste tulee, kun jakson tekstitys on käsitelty.</div>`;
   if (q.length > 1) {
     const sanat = q.split(/\s+/), R = MUISTI.filter(m => { const t = [m.otsikko, m.teksti, m.jatko, m.puhuja, ...m.pelaajat, ...m.joukkueet, ...m.joukkueet.map(x => SEURAT[x] || "")].join(" ").toLowerCase(); return sanat.every(w => t.includes(w)); });
     $("jaksoLukija").innerHTML = `<article class="artikkeli"><h1>Haku: ${esc(q)}</h1><p class="jtiedot">${R.length ? `${R.length} ${R.length === 1 ? "osuma" : "osumaa"} jaksoista` : "Tästä ei ole vielä puhuttu käsitellyissä jaksoissa."}</p>${ryhmat(R, true)}</article>`;
     return;
   }
+  if (JAKSO === "tiitinen") {
+    const L = MUISTI.filter(m => m.tyyppi === "tiitinen"), osa = (t, o) => { const x = L.filter(m => m.tila === t); return x.length ? `<h2>${o}</h2><ul class="muistit">${x.map(m => muistiRivi(m, true)).join("")}</ul>` : ""; };
+    $("jaksoLukija").innerHTML = `<article class="artikkeli"><h1>Tiitisen lista</h1><p>Kuka tai mikä listalle nimettiin, missä jaksossa ja miksi.</p>
+      ${osa("puhuttu", "Listalla") || `<h2>Listalla</h2><p class="meta">Vielä tyhjä. Kun nimeätte jaksossa jonkun, hän ilmestyy tähän tekstityksen käsittelyn jälkeen.</p>`}${osa("avoin", "Ehdolla")}${osa("kasitelty", "Pois listalta")}</article>`;
+    return;
+  }
   const j = JAKSOT.find(x => x.id === JAKSO); if (!j) { $("jaksoLukija").innerHTML = ""; return; }
-  const K = MUISTI.filter(m => m.jakso_id === j.id), A = K.filter(m => m.tila !== "puhuttu"), P = K.filter(m => m.tila === "puhuttu"), R = RAJAUS === "avoimet" ? A : P;
+  const K = MUISTI.filter(m => m.jakso_id === j.id && m.tyyppi !== "tiitinen"), A = K.filter(m => m.tila !== "puhuttu"), P = K.filter(m => m.tila === "puhuttu"), R = RAJAUS === "avoimet" ? A : P;
   $("jaksoLukija").innerHTML = `<article class="artikkeli"><h1>${esc(j.otsikko)}</h1>
     <div class="jtiedot"><span>Jakso ${j.numero}, kausi ${j.kausi}</span>${j.aanitetty ? `<span>Äänitetty: ${esc(j.aanitetty)}</span>` : ""}${j.kesto_s ? `<span>${Math.floor(j.kesto_s/3600)} h ${Math.round(j.kesto_s%3600/60)} min</span>` : ""}</div>
     <p>${esc(j.tiivistelma)}</p>${j.vieraat.length ? `<p><b>Vieraat:</b> ${esc(j.vieraat.join(", "))}</p>` : ""}
