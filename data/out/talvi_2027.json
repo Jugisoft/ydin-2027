@@ -16,6 +16,7 @@
  },
  "ottelut": [
   {
+   "avoimet": [],
    "halli": "Ouluhalli",
    "id": 147623,
    "koti": "KeKi",
@@ -27,6 +28,7 @@
    "vieras": "SoJy"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147624,
    "koti": "JoMa",
@@ -38,6 +40,7 @@
    "vieras": "KiPa"
   },
   {
+   "avoimet": [],
    "halli": "Ukonniemi-areena, Imatra",
    "id": 147609,
    "koti": "IPV",
@@ -49,6 +52,7 @@
    "vieras": "KPL"
   },
   {
+   "avoimet": [],
    "halli": "Tampereen Messu- ja Urheilukeskus",
    "id": 147608,
    "koti": "Manse",
@@ -60,6 +64,7 @@
    "vieras": "PuMu"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147626,
    "koti": "PattU",
@@ -71,6 +76,7 @@
    "vieras": "Ura"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147625,
    "koti": "PattU",
@@ -82,6 +88,7 @@
    "vieras": "SoJy"
   },
   {
+   "avoimet": [],
    "halli": "Keravan ja Sipoon Energia-areena",
    "id": 147610,
    "koti": "PuMu",
@@ -93,6 +100,7 @@
    "vieras": "Tahko"
   },
   {
+   "avoimet": [],
    "halli": "Tampereen Messu- ja Urheilukeskus",
    "id": 147611,
    "koti": "Manse",
@@ -104,6 +112,7 @@
    "vieras": "IPV"
   },
   {
+   "avoimet": [],
    "halli": "Seinäjoki Areena",
    "id": 147612,
    "koti": "ViVe",
@@ -115,6 +124,7 @@
    "vieras": "KPL"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147628,
    "koti": "KiPa",
@@ -126,6 +136,7 @@
    "vieras": "Ura"
   },
   {
+   "avoimet": [],
    "halli": "Seinäjoki Areena",
    "id": 147613,
    "koti": "Tahko",
@@ -137,6 +148,7 @@
    "vieras": "Manse"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147627,
    "koti": "JoMa",
@@ -148,6 +160,7 @@
    "vieras": "KeKi"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147630,
    "koti": "JoMa",
@@ -159,6 +172,7 @@
    "vieras": "Ura"
   },
   {
+   "avoimet": [],
    "halli": "Seinäjoki Areena",
    "id": 147614,
    "koti": "Tahko",
@@ -170,6 +184,7 @@
    "vieras": "ViVe"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147629,
    "koti": "KiPa",
@@ -181,6 +196,7 @@
    "vieras": "KeKi"
   },
   {
+   "avoimet": [],
    "halli": "Ukonniemi-areena, Imatra",
    "id": 147615,
    "koti": "Tahko",
@@ -192,6 +208,7 @@
    "vieras": "IPV"
   },
   {
+   "avoimet": [],
    "halli": "Ouluhalli",
    "id": 147631,
    "koti": "KeKi",
@@ -203,6 +220,7 @@
    "vieras": "PattU"
   },
   {
+   "avoimet": [],
    "halli": "Ukonniemi-areena, Imatra",
    "id": 147616,
    "koti": "KPL",
@@ -214,6 +232,7 @@
    "vieras": "PuMu"
   },
   {
+   "avoimet": [],
    "halli": "Kuopio-halli",
    "id": 147632,
    "koti": "SoJy",
@@ -225,6 +244,7 @@
    "vieras": "KiPa"
   },
   {
+   "avoimet": [],
    "halli": "Kuopio-halli",
    "id": 147633,
    "koti": "Ura",
@@ -236,6 +256,7 @@
    "vieras": "SoJy"
   },
   {
+   "avoimet": [],
    "halli": "Keravan ja Sipoon Energia-areena",
    "id": 147617,
    "koti": "PuMu",
@@ -247,6 +268,7 @@
    "vieras": "ViVe"
   },
   {
+   "avoimet": [],
    "halli": "Keravan ja Sipoon Energia-areena",
    "id": 147618,
    "koti": "Manse",
@@ -258,6 +280,7 @@
    "vieras": "ViVe"
   },
   {
+   "avoimet": [],
    "halli": "Tampereen Messu- ja Urheilukeskus",
    "id": 147619,
    "koti": "Manse",
@@ -269,6 +292,7 @@
    "vieras": "KPL"
   },
   {
+   "avoimet": [],
    "halli": "Tampereen Messu- ja Urheilukeskus",
    "id": 147620,
    "koti": "ViVe",
@@ -280,6 +304,7 @@
    "vieras": "IPV"
   },
   {
+   "avoimet": [],
    "halli": "Ukonniemi-areena, Imatra",
    "id": 147622,
    "koti": "KPL",
@@ -291,6 +316,7 @@
    "vieras": "Tahko"
   },
   {
+   "avoimet": [],
    "halli": "Ukonniemi-areena, Imatra",
    "id": 147621,
    "koti": "IPV",
@@ -302,6 +328,7 @@
    "vieras": "PuMu"
   },
   {
+   "avoimet": [],
    "halli": "Kempele Areena",
    "id": 147635,
    "koti": "KeKi",
@@ -313,6 +340,7 @@
    "vieras": "Ura"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147634,
    "koti": "JoMa",
@@ -324,6 +352,7 @@
    "vieras": "PattU"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147636,
    "koti": "KiPa",
@@ -335,6 +364,7 @@
    "vieras": "PattU"
   },
   {
+   "avoimet": [],
    "halli": "Joensuu Areena",
    "id": 147637,
    "koti": "JoMa",
@@ -344,9 +374,69 @@
    "tulos": null,
    "vaihe": "Alkulohkot",
    "vieras": "SoJy"
+  },
+  {
+   "avoimet": [
+    "Välierä",
+    "Välierä"
+   ],
+   "halli": "Ouluhalli",
+   "id": 148332,
+   "koti": "Välierä",
+   "lohko": "Finaaliviikonloppu – Oulu",
+   "pvm": "2027-03-20T12:00:00.000000Z",
+   "tba": false,
+   "tulos": null,
+   "vaihe": "Finaaliviikonloppu",
+   "vieras": "Välierä"
+  },
+  {
+   "avoimet": [
+    "Välierä",
+    "Välierä"
+   ],
+   "halli": "Ouluhalli",
+   "id": 148333,
+   "koti": "Välierä",
+   "lohko": "Finaaliviikonloppu – Oulu",
+   "pvm": "2027-03-20T15:30:00.000000Z",
+   "tba": false,
+   "tulos": null,
+   "vaihe": "Finaaliviikonloppu",
+   "vieras": "Välierä"
+  },
+  {
+   "avoimet": [
+    "Pronssiottelu 1",
+    "Pronssiottelu 2"
+   ],
+   "halli": "Ouluhalli",
+   "id": 148338,
+   "koti": "Pronssiottelu 1",
+   "lohko": "Finaaliviikonloppu – Oulu",
+   "pvm": "2027-03-21T10:00:00.000000Z",
+   "tba": false,
+   "tulos": null,
+   "vaihe": "Finaaliviikonloppu",
+   "vieras": "Pronssiottelu 2"
+  },
+  {
+   "avoimet": [
+    "Loppuottelu 1",
+    "Loppuottelu 2"
+   ],
+   "halli": "Ouluhalli",
+   "id": 148339,
+   "koti": "Loppuottelu 1",
+   "lohko": "Finaaliviikonloppu – Oulu",
+   "pvm": "2027-03-21T14:00:00.000000Z",
+   "tba": false,
+   "tulos": null,
+   "vaihe": "Finaaliviikonloppu",
+   "vieras": "Loppuottelu 2"
   }
  ],
- "paivitetty": "2026-12-19T22:27",
+ "paivitetty": "2027-01-01T10:10",
  "seasonSeries": 3745,
  "taulukot": {
   "Lohko A": [

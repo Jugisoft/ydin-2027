@@ -7,6 +7,16 @@ from . import haku, kaudet
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "out")
 
 
+# Avoimet pudotuspelipaikat selkokielellä (Jugi 1.1.2027): VE = välierä, PO1 = pronssiottelu 1, LO1 = loppuottelu 1.
+PAIKAT = {"VE": "Välierä", "PO": "Pronssiottelu", "LO": "Loppuottelu"}
+
+
+def _paikka(lyhenne):
+    """'PO1' -> 'Pronssiottelu 1'; tuntematon lyhenne sellaisenaan."""
+    nimi = PAIKAT.get(lyhenne[:2])
+    return f"{nimi} {lyhenne[2:]}".strip() if nimi and (not lyhenne[2:] or lyhenne[2:].isdigit()) else lyhenne
+
+
 def _jaksot(r):
     """-> (koti_jaksot, vieras_jaksot, lisä '' / 's' / 'k', koti_juoksut, vieras_juoksut) tai None."""
     if not r or not r.get("result_string"):
@@ -23,7 +33,9 @@ def muodosta(rivit, maps, kausi, ss):
     tiimit = {t["id"]: t["value"] for t in maps.get("team", [])}
     lohkot = {g["id"]: g["value"]["name"] for g in maps.get("group", [])}
     vaiheet = {p["id"]: p["value"]["name"] for p in maps.get("phase", [])}
-    lyh = lambda i: (tiimit.get(i) or {}).get("shorthand") or "?"
+    # Pudotuspelien avoin joukkuepaikka (VE, PO1, LO1…) tulee rajapinnasta sanakirjana eikä joukkueen tunnuksena.
+    avoin = lambda i: isinstance(i, dict)
+    lyh = lambda i: _paikka(i.get("shorthand") or "?") if avoin(i) else (tiimit.get(i) or {}).get("shorthand") or "?"
     ottelut, taulu = [], collections.defaultdict(lambda: collections.defaultdict(lambda: {"O": 0, "V": 0, "H": 0, "JV": 0, "JH": 0, "J": 0}))
     for m in sorted(rivit, key=lambda m: (m["date"] or "", m["id"])):
         if m.get("canceled") or m.get("invalidated"):
@@ -33,9 +45,10 @@ def muodosta(rivit, maps, kausi, ss):
         t = _jaksot(m.get("result"))
         ottelut.append({"id": m["id"], "pvm": m["date"], "tba": bool(m.get("date_tba")), "vaihe": vaiheet.get(s.get("phase"), ""),
                         "lohko": lohko, "koti": lyh(m["home"]), "vieras": lyh(m["away"]),
+                        "avoimet": [lyh(x) for x in (m["home"], m["away"]) if avoin(x)],
                         "halli": (m.get("stadium") or {}).get("name"), "tulos": (m.get("result") or {}).get("result_string")})
         if lohko.lower().startswith("lohko"):
-            for jkid in (m["home"], m["away"]):
+            for jkid in (x for x in (m["home"], m["away"]) if not avoin(x)):
                 taulu[lohko][lyh(jkid)]  # joukkue taulukkoon jo ennen ensimmäistä ottelua
         if t and lohko.lower().startswith("lohko"):  # taulukkoon vain alkulohkojen ottelut
             a, b, lisa, jk, jv = t

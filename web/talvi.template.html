@@ -133,7 +133,8 @@ const hk = d => { const p = new Date(d.toLocaleString("en-US",{timeZone:"Europe/
 const klo = d => { const x = hk(d); return `${String(x.h).padStart(2,"0")}.${String(x.mi).padStart(2,"0")}`; };
 const pvm = d => { const x = hk(d); return `${VP[x.vp]} ${x.pv}.${x.kk+1}.`; };
 const LOGO = t => (D.logot||{})[t];
-const logo = t => LOGO(t) ? `<img src="${esc(LOGO(t))}" alt="" loading="lazy">` : `<span class="ph">${esc(String(t).slice(0,3))}</span>`;
+const AVOIN = new Set(D.ottelut.flatMap(o=>o.avoimet||[]));  // avoimille pudotuspelipaikoille ei logoympyrää
+const logo = t => AVOIN.has(t) ? "" : LOGO(t) ? `<img src="${esc(LOGO(t))}" alt="" loading="lazy">` : `<span class="ph">${esc(String(t).slice(0,3))}</span>`;
 
 const halli = o => (o.halli||"").split(",")[0].replace(" Messu- ja Urheilukeskus"," MUK");
 const O = D.ottelut.map(o => {
@@ -143,7 +144,7 @@ const O = D.ottelut.map(o => {
   return {...o, d, a, b, lisa, jaksot, pelattu: !!o.tulos, lohkoon: /^lohko/i.test(o.lohko)};
 });
 const LOHKOT = [...new Set(O.map(o=>o.lohko).filter(Boolean))];
-const JK = [...new Set(O.flatMap(o=>[o.koti,o.vieras]))].sort((x,y)=>x.localeCompare(y,"fi"));
+const JK = [...new Set(O.flatMap(o=>[o.koti,o.vieras].filter(t=>!(o.avoimet||[]).includes(t))))].sort((x,y)=>x.localeCompare(y,"fi"));
 const st = {l:"", jk:null, tulevat:false};
 try{ const q = new URLSearchParams(location.search); const j=q.get("j"); if(j && JK.includes(j)) st.jk=j; }catch(e){}
 
@@ -155,7 +156,7 @@ const suodata = () => O.filter(o => (!st.l || o.lohko===st.l) && (!st.jk || o.ko
 const seuraava = L => L.find(o => !o.pelattu && o.d >= new Date(NYT - 3*3600e3));
 
 function chips(){
-  const kaikki = [...new Set(O.filter(o=>!st.l||o.lohko===st.l).flatMap(o=>[o.koti,o.vieras]))].sort((x,y)=>x.localeCompare(y,"fi"));
+  const kaikki = [...new Set(O.filter(o=>!st.l||o.lohko===st.l).flatMap(o=>[o.koti,o.vieras].filter(t=>!(o.avoimet||[]).includes(t))))].sort((x,y)=>x.localeCompare(y,"fi"));
   if(st.jk && !kaikki.includes(st.jk)) st.jk = null;
   $("chips").innerHTML = ["Kaikki",...kaikki].map(t=>`<button data-t="${esc(t)}" aria-pressed="${(t==="Kaikki"&&!st.jk)||t===st.jk}">${esc(t)}</button>`).join("");
 }
@@ -194,7 +195,7 @@ function lista(L){
       <span class="tm h ${o.pelattu&&!kw?"lose":""}"><span>${esc(o.koti)}</span>${logo(o.koti)}</span>
       <span class="sc">${sc}</span>
       <span class="tm a ${o.pelattu&&!vw?"lose":""}">${logo(o.vieras)}<span>${esc(o.vieras)}</span></span>
-      <span class="lo ${o.lohkoon?"":"f"}"><span>${esc(halli(o))}</span><i>${esc(o.lohkoon ? o.lohko.replace(/^Lohko /i,"") : o.lohko)}</i></span>
+      <span class="lo ${o.lohkoon?"":"f"}"><span>${esc(halli(o))}</span><i>${esc(o.lohkoon ? o.lohko.replace(/^Lohko /i,"") : o.lohko.replace(/^Finaaliviikonloppu.*/i,"Finaalit"))}</i></span>
     </a>`;
   }
   $("list").innerHTML = html;
@@ -272,7 +273,7 @@ function profiilit(){
   el.hidden = false;
   const k = pk.valittu, S = k.sarja, kuluva = P.nyt && k.kausi===P.nyt.kausi;
   // joukkueet: valitun lohkon (kuluvan talven otteluohjelma) joukkueet; muuten kaikki, joilla dataa tai otteluita
-  const lohkon = st.l ? new Set(O.filter(o=>o.lohko===st.l).flatMap(o=>[o.koti,o.vieras])) : null;
+  const lohkon = st.l ? new Set(O.filter(o=>o.lohko===st.l).flatMap(o=>[o.koti,o.vieras].filter(t=>!(o.avoimet||[]).includes(t)))) : null;
   const nimet = [...new Set([...(lohkon ? [...lohkon] : JK), ...(lohkon ? [] : Object.keys(k.joukkueet))])];
   let rivit = nimet.map(t => ({t, p:k.joukkueet[t], arvot:Object.fromEntries(SARAKKEET.map(([c])=>[c, arvo(k.joukkueet[t], c)]))}));
   const kk = ps.jarj || "KL";
