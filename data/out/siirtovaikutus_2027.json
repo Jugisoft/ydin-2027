@@ -1,7 +1,7 @@
 {
  "kausi": 2027,
  "pohja": 2026,
- "seuranta_paivitetty": "31.12.2026 klo 18.05",
+ "seuranta_paivitetty": "1.1.2027 klo 17.55",
  "parametrit": {
   "kerroin_C": 1.02,
   "korvaustaso": 0.278,
@@ -1506,6 +1506,194 @@
    "tyhjia_paikkoja": 0
   },
   {
+   "joukkue": "KeKi",
+   "superpesis_edellinen": true,
+   "teh": 5.55,
+   "pa": 6.85,
+   "ero": -1.3,
+   "hyokkays_muutos": -0.42,
+   "lukkari_muutos": 0.61,
+   "muutos": 0.2,
+   "ennuste_teh": 5.13,
+   "ennuste_pa": 6.23,
+   "ennuste_ero": -1.1,
+   "lukkari_ed": "Ville Väliaho",
+   "lukkari": "Miika Keski-Petäjä",
+   "lukkari_ennuste": 5.58,
+   "kokoonpano": [
+    {
+     "id": "5602",
+     "nimi": "Ossi Meriläinen",
+     "ennuste": 0.83,
+     "otos": 68.9,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "8317",
+     "nimi": "Tuukka Sarkkinen",
+     "ennuste": 0.78,
+     "otos": 68.2,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "4542",
+     "nimi": "Tuomas Jussila",
+     "ennuste": 0.66,
+     "otos": 68.7,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "7576",
+     "nimi": "Markus Keski-Petäjä",
+     "ennuste": 0.6,
+     "otos": 62.9,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "9460",
+     "nimi": "Teemu Hollanti",
+     "ennuste": 0.49,
+     "otos": 61.1,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "13781",
+     "nimi": "Aaro Ojanperä",
+     "ennuste": 0.44,
+     "otos": 31.1,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "7382",
+     "nimi": "Onni Määttä",
+     "ennuste": 0.43,
+     "otos": 55.4,
+     "joukkue": "PattU",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "10013",
+     "nimi": "Tino Alaspää",
+     "ennuste": 0.39,
+     "otos": 59.0,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "9081",
+     "nimi": "Tuukka Etula",
+     "ennuste": 0.31,
+     "otos": 60.2,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "13237",
+     "nimi": "Paavo Hakala",
+     "ennuste": 0.24,
+     "otos": 1.3,
+     "joukkue": null,
+     "kokoonpanossa": true
+    },
+    {
+     "id": "13236",
+     "nimi": "Saku Saloranta",
+     "ennuste": 0.22,
+     "otos": 13.6,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "9948",
+     "nimi": "Lauri Vuollo",
+     "ennuste": 0.18,
+     "otos": 11.6,
+     "joukkue": "KeKi",
+     "kokoonpanossa": true
+    }
+   ],
+   "tulleet": [
+    {
+     "id": "7382",
+     "nimi": "Onni Määttä",
+     "ennuste": 0.43,
+     "otos": 55.4,
+     "joukkue": "PattU",
+     "kokoonpanossa": true
+    },
+    {
+     "id": "13237",
+     "nimi": "Paavo Hakala",
+     "ennuste": 0.24,
+     "otos": 1.3,
+     "joukkue": null,
+     "kokoonpanossa": true
+    },
+    {
+     "id": "7235",
+     "nimi": "Miika Keski-Petäjä",
+     "ennuste": 0.17,
+     "otos": 31.4,
+     "joukkue": null,
+     "kokoonpanossa": false
+    }
+   ],
+   "lahteneet": [
+    {
+     "id": "12047",
+     "nimi": "Olli Heikkala",
+     "ennuste": 0.62,
+     "otos": 57.2,
+     "joukkue": "KeKi",
+     "kokoonpanossa": false
+    },
+    {
+     "id": "9143",
+     "nimi": "Aatu Saastamoinen",
+     "ennuste": 0.34,
+     "otos": 60.1,
+     "joukkue": "KeKi",
+     "kokoonpanossa": false
+    },
+    {
+     "id": "283",
+     "nimi": "Arttu Ruuska",
+     "ennuste": 0.29,
+     "otos": 67.0,
+     "joukkue": "KeKi",
+     "kokoonpanossa": false
+    },
+    {
+     "id": "4723",
+     "nimi": "Janne Kivipelto",
+     "ennuste": 0.23,
+     "otos": 1.6,
+     "joukkue": "KeKi",
+     "kokoonpanossa": false
+    },
+    {
+     "id": "7267",
+     "nimi": "Ville Väliaho",
+     "ennuste": 0.12,
+     "otos": 51.1,
+     "joukkue": "KeKi",
+     "kokoonpanossa": false
+    }
+   ],
+   "ilman_dataa": [
+    "Eliel Koskela",
+    "Niilas Luukkonen"
+   ],
+   "sopimuksia": 17,
+   "tyhjia_paikkoja": 0
+  },
+  {
    "joukkue": "IPV",
    "superpesis_edellinen": true,
    "teh": 4.61,
@@ -1906,186 +2094,6 @@
    ],
    "sopimuksia": 15,
    "tyhjia_paikkoja": 3
-  },
-  {
-   "joukkue": "KeKi",
-   "superpesis_edellinen": true,
-   "teh": 5.55,
-   "pa": 6.85,
-   "ero": -1.3,
-   "hyokkays_muutos": -0.42,
-   "lukkari_muutos": -0.31,
-   "muutos": -0.72,
-   "ennuste_teh": 5.13,
-   "ennuste_pa": 7.16,
-   "ennuste_ero": -2.03,
-   "lukkari_ed": "Ville Väliaho",
-   "lukkari": "Ville Väliaho",
-   "lukkari_ennuste": 6.5,
-   "kokoonpano": [
-    {
-     "id": "5602",
-     "nimi": "Ossi Meriläinen",
-     "ennuste": 0.83,
-     "otos": 68.9,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "8317",
-     "nimi": "Tuukka Sarkkinen",
-     "ennuste": 0.78,
-     "otos": 68.2,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "4542",
-     "nimi": "Tuomas Jussila",
-     "ennuste": 0.66,
-     "otos": 68.7,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "7576",
-     "nimi": "Markus Keski-Petäjä",
-     "ennuste": 0.6,
-     "otos": 62.9,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "9460",
-     "nimi": "Teemu Hollanti",
-     "ennuste": 0.49,
-     "otos": 61.1,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "13781",
-     "nimi": "Aaro Ojanperä",
-     "ennuste": 0.44,
-     "otos": 31.1,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "7382",
-     "nimi": "Onni Määttä",
-     "ennuste": 0.43,
-     "otos": 55.4,
-     "joukkue": "PattU",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "10013",
-     "nimi": "Tino Alaspää",
-     "ennuste": 0.39,
-     "otos": 59.0,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "9081",
-     "nimi": "Tuukka Etula",
-     "ennuste": 0.31,
-     "otos": 60.2,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "13237",
-     "nimi": "Paavo Hakala",
-     "ennuste": 0.24,
-     "otos": 1.3,
-     "joukkue": null,
-     "kokoonpanossa": true
-    },
-    {
-     "id": "13236",
-     "nimi": "Saku Saloranta",
-     "ennuste": 0.22,
-     "otos": 13.6,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "9948",
-     "nimi": "Lauri Vuollo",
-     "ennuste": 0.18,
-     "otos": 11.6,
-     "joukkue": "KeKi",
-     "kokoonpanossa": true
-    }
-   ],
-   "tulleet": [
-    {
-     "id": "7382",
-     "nimi": "Onni Määttä",
-     "ennuste": 0.43,
-     "otos": 55.4,
-     "joukkue": "PattU",
-     "kokoonpanossa": true
-    },
-    {
-     "id": "13237",
-     "nimi": "Paavo Hakala",
-     "ennuste": 0.24,
-     "otos": 1.3,
-     "joukkue": null,
-     "kokoonpanossa": true
-    },
-    {
-     "id": "7235",
-     "nimi": "Miika Keski-Petäjä",
-     "ennuste": 0.17,
-     "otos": 31.4,
-     "joukkue": null,
-     "kokoonpanossa": false
-    }
-   ],
-   "lahteneet": [
-    {
-     "id": "12047",
-     "nimi": "Olli Heikkala",
-     "ennuste": 0.62,
-     "otos": 57.2,
-     "joukkue": "KeKi",
-     "kokoonpanossa": false
-    },
-    {
-     "id": "9143",
-     "nimi": "Aatu Saastamoinen",
-     "ennuste": 0.34,
-     "otos": 60.1,
-     "joukkue": "KeKi",
-     "kokoonpanossa": false
-    },
-    {
-     "id": "283",
-     "nimi": "Arttu Ruuska",
-     "ennuste": 0.29,
-     "otos": 67.0,
-     "joukkue": "KeKi",
-     "kokoonpanossa": false
-    },
-    {
-     "id": "4723",
-     "nimi": "Janne Kivipelto",
-     "ennuste": 0.23,
-     "otos": 1.6,
-     "joukkue": "KeKi",
-     "kokoonpanossa": false
-    }
-   ],
-   "ilman_dataa": [
-    "Eliel Koskela",
-    "Niilas Luukkonen"
-   ],
-   "sopimuksia": 18,
-   "tyhjia_paikkoja": 0
   },
   {
    "joukkue": "Ura",
